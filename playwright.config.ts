@@ -18,6 +18,14 @@ export default defineConfig({
           ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH }
           : undefined,
       },
+      webServer: {
+  command: "pnpm exec serve out -l tcp://127.0.0.1:3000",
+  url: "http://127.0.0.1:3000",
+  timeout: 60_000,
+  reuseExistingServer: !process.env.CI,
+  stdout: "pipe",
+  stderr: "pipe",
+},
     },
   ],
 });
