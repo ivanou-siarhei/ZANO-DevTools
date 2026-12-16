@@ -44,13 +44,13 @@ DevTools не хранит средства, не выпускает токен�
 
 Фирменная основа (референс: [Zano Media Kit](https://zano.org/media-kit)):
 
-| Назначение | Цвет |
-|---|---|
-| Primary | `#274CFF` |
-| Cyan accent | `#16D1D6` |
-| Purple accent | `#601FFF` |
-| Midnight | `#0C0C3A` |
-| Dark background / surface | `#080B20` / `#111631` |
+| Назначение                 | Цвет                  |
+| -------------------------- | --------------------- |
+| Primary                    | `#274CFF`             |
+| Cyan accent                | `#16D1D6`             |
+| Purple accent              | `#601FFF`             |
+| Midnight                   | `#0C0C3A`             |
+| Dark background / surface  | `#080B20` / `#111631` |
 | Light background / surface | `#F4F6FC` / `#FFFFFF` |
 
 Использовать семантические design tokens, Light/Dark/System, адаптивность, доступные подписи полей, видимый фокус и WCAG AA для функциональных элементов. Успех, предупреждение и ошибка различаются также текстом/значком, не только цветом. Это независимые community tools, не официальные продукты Zano.
@@ -92,7 +92,7 @@ docs/
 
 # 1. Zano DevTools
 
-*Exact numbers. Clear RPC. Fewer integration mistakes.*
+_Exact numbers. Clear RPC. Fewer integration mistakes._
 
 ## 1.1. Цель и границы
 
@@ -140,28 +140,28 @@ Next.js static export; чистые функции `lib/units.ts`, `lib/precisio
 
 ## 1.5. Контрольные примеры
 
-| Ввод | Ожидается |
-|---|---|
-| 12.5, 12 decimals | 12500000000000 atomic |
-| 0.0001, 4 decimals | 1 atomic |
-| 0.00001, 4 decimals | ошибка excess precision |
-| 18446744073709551615 atomic, 12 decimals | 18446744.073709551615 |
-| 18446744073709551616 atomic в uint64 mode | overflow |
-| 9007199254740993 в Precision | Number фактически представляет 9007199254740992, ошибка 1 |
-| 9007199254740992 в Precision | точно представимо, но не safe integer |
-| JSON `{"amount":18446744073709551615}` | значение сохраняется без потери |
-| JSON `{"x":1,"\u0078":2}` | дубликат ключа x |
-| current=12 000 000, max=1 000 000 000 000 000 | 0.0000012%, не 0.00% |
+| Ввод                                          | Ожидается                                                 |
+| --------------------------------------------- | --------------------------------------------------------- |
+| 12.5, 12 decimals                             | 12500000000000 atomic                                     |
+| 0.0001, 4 decimals                            | 1 atomic                                                  |
+| 0.00001, 4 decimals                           | ошибка excess precision                                   |
+| 18446744073709551615 atomic, 12 decimals      | 18446744.073709551615                                     |
+| 18446744073709551616 atomic в uint64 mode     | overflow                                                  |
+| 9007199254740993 в Precision                  | Number фактически представляет 9007199254740992, ошибка 1 |
+| 9007199254740992 в Precision                  | точно представимо, но не safe integer                     |
+| JSON `{"amount":18446744073709551615}`        | значение сохраняется без потери                           |
+| JSON `{"x":1,"\u0078":2}`                     | дубликат ключа x                                          |
+| current=12 000 000, max=1 000 000 000 000 000 | 0.0000012%, не 0.00%                                      |
 
 ## 1.6. Этапы и приёмка
 
-| Этап | Результат |
-|---|---|
-| 0 | Документация и версии RPC templates, сравнение с готовыми функциями Radar/Studio |
-| 1 | Exact arithmetic, Units + Precision, таблица boundary tests |
-| 2 | JSON и Asset Inspector, ограничение входов, тесты parser/security |
-| 3 | RPC Builder + code examples, безопасная генерация и golden tests |
-| 4 | UI, mobile, accessibility, статический экспорт, CI и README |
+| Этап | Результат                                                                        |
+| ---- | -------------------------------------------------------------------------------- |
+| 0    | Документация и версии RPC templates, сравнение с готовыми функциями Radar/Studio |
+| 1    | Exact arithmetic, Units + Precision, таблица boundary tests                      |
+| 2    | JSON и Asset Inspector, ограничение входов, тесты parser/security                |
+| 3    | RPC Builder + code examples, безопасная генерация и golden tests                 |
+| 4    | UI, mobile, accessibility, статический экспорт, CI и README                      |
 
 Обязательные тесты: точность и round trip на uint64, ноль, 0/4/12/18 decimals, превышение лимитов, малые проценты, duplicate keys/escaped keys, XSS metadata, invalid JSON, deep/oversized input, неизвестный метод шаблона, command injection через поля (вывод остаётся данными), корректность JSON body, отсутствие автоматических сетевых запросов. Проверить синтаксис генерируемого кода на тестовых параметрах без внешнего RPC.
 
