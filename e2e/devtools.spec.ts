@@ -32,7 +32,7 @@ test.describe("Zano DevTools — End-to-End Verification", () => {
     await page.getByRole("link", { name: "Assets" }).click();
     await expect(page.getByRole("heading", { name: "Asset Inspector" })).toBeVisible();
 
-    await page.getByRole("link", { name: "RPC" }).click();
+    await page.getByRole("link", { name: "RPC", exact: true }).click();
     await expect(
       page.getByRole("heading", { name: "RPC Request Builder & Code Examples" }),
     ).toBeVisible();
