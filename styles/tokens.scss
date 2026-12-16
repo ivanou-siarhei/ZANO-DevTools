@@ -1,0 +1,128 @@
+/* Zano DevTools — Semantic Design Tokens (Zano Media Kit) */
+:root {
+  /* Brand palette */
+  --zano-primary: #274cff;
+  --zano-primary-hover: #1c3ce0;
+  --zano-cyan: #16d1d6;
+  --zano-purple: #601fff;
+  --zano-midnight: #0c0c3a;
+
+  /* Light theme defaults */
+  --bg-canvas: #f4f6fc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eef2fb;
+  --bg-code: #f0f3fb;
+
+  --text-primary: #0c0c3a;
+  --text-secondary: #3f466b;
+  --text-muted: #5a6285;
+  --text-on-primary: #ffffff;
+
+  --border-subtle: #d8dff2;
+  --border-strong: #b7c3e3;
+  --focus-ring: #274cff;
+
+  /* Semantic status (WCAG AA compliant) */
+  --status-ok-bg: #e7f8f3;
+  --status-ok-border: #63c9ad;
+  --status-ok-text: #0b5e49;
+
+  --status-warn-bg: #fff6e5;
+  --status-warn-border: #e6a832;
+  --status-warn-text: #7a4c00;
+
+  --status-error-bg: #fdeeee;
+  --status-error-border: #e06a6a;
+  --status-error-text: #8f1d1d;
+
+  --status-info-bg: #eaf0ff;
+  --status-info-border: #7b9aff;
+  --status-info-text: #1836b8;
+
+  /* Typography */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+
+  /* Radii & Spacing */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(12, 12, 58, 0.06);
+  --shadow-md: 0 6px 20px rgba(12, 12, 58, 0.08);
+}
+
+:root[data-theme="dark"] {
+  --bg-canvas: #080b20;
+  --bg-surface: #111631;
+  --bg-subtle: #181f43;
+  --bg-code: #0b0f29;
+
+  --text-primary: #f2f5ff;
+  --text-secondary: #c1cae8;
+  --text-muted: #9aa6cc;
+  --text-on-primary: #ffffff;
+
+  --border-subtle: #242d59;
+  --border-strong: #394680;
+  --focus-ring: #16d1d6;
+
+  --status-ok-bg: #0c2b27;
+  --status-ok-border: #1e8f77;
+  --status-ok-text: #8ef0d8;
+
+  --status-warn-bg: #2e220c;
+  --status-warn-border: #b8811c;
+  --status-warn-text: #ffd685;
+
+  --status-error-bg: #32121a;
+  --status-error-border: #c94c5b;
+  --status-error-text: #ffb3bc;
+
+  --status-info-bg: #131e4d;
+  --status-info-border: #4a6cff;
+  --status-info-text: #b8c9ff;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --bg-canvas: #080b20;
+    --bg-surface: #111631;
+    --bg-subtle: #181f43;
+    --bg-code: #0b0f29;
+
+    --text-primary: #f2f5ff;
+    --text-secondary: #c1cae8;
+    --text-muted: #9aa6cc;
+    --text-on-primary: #ffffff;
+
+    --border-subtle: #242d59;
+    --border-strong: #394680;
+    --focus-ring: #16d1d6;
+
+    --status-ok-bg: #0c2b27;
+    --status-ok-border: #1e8f77;
+    --status-ok-text: #8ef0d8;
+
+    --status-warn-bg: #2e220c;
+    --status-warn-border: #b8811c;
+    --status-warn-text: #ffd685;
+
+    --status-error-bg: #32121a;
+    --status-error-border: #c94c5b;
+    --status-error-text: #ffb3bc;
+
+    --status-info-bg: #131e4d;
+    --status-info-border: #4a6cff;
+    --status-info-text: #b8c9ff;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+}
